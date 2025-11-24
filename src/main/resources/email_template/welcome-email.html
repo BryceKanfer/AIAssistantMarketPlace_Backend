@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to <span th:text="${appName}">AI Assistant Marketplace</span></title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .welcome-message {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .welcome-message strong {
+            color: #667eea;
+        }
+
+        .features {
+            margin: 30px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-text h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .feature-text p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 16px;
+            margin: 20px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background-color: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .footer p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 50%;
+            margin: 0 5px;
+            line-height: 40px;
+            font-size: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .email-container {
+                margin: 10px;
+                border-radius: 0;
+            }
+
+            .header, .content, .footer {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="email-container">
+    <div class="header">
+        <h1>🎉 Welcome to <span th:text="${appName}">AI Assistant Marketplace</span></h1>
+        <p>Your journey to AI-powered productivity starts here!</p>
+    </div>
+
+    <div class="content">
+        <div class="welcome-message">
+            Hello <strong th:text="${userName}">User</strong>! 👋<br>
+            We're thrilled to have you join our community of AI enthusiasts and creators.
+        </div>
+
+        <div class="features">
+            <div class="feature-item">
+                <div class="feature-icon">🤖</div>
+                <div class="feature-text">
+                    <h3>Discover AI Assistants</h3>
+                    <p>Browse through thousands of specialized AI assistants created by experts</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">💡</div>
+                <div class="feature-text">
+                    <h3>Create & Share</h3>
+                    <p>Build your own AI assistants and share them with the community</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">⭐</div>
+                <div class="feature-text">
+                    <h3>Rate & Review</h3>
+                    <p>Help others by rating and reviewing AI assistants you've used</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">💰</div>
+                <div class="feature-text">
+                    <h3>Earn Revenue</h3>
+                    <p>Monetize your AI assistants and earn from your creations</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="#" th:href="${loginUrl}" class="cta-button">
+                Get Started Now →
+            </a>
+        </div>
+
+        <div style="margin-top: 30px; padding: 20px; background-color: #e8f4fd; border-radius: 8px; border-left: 4px solid #2196f3;">
+            <h3 style="color: #1976d2; margin-bottom: 10px;">💡 Pro Tip</h3>
+            <p style="color: #424242; font-size: 14px;">
+                Start by exploring our featured AI assistants or use the search function to find exactly what you need.
+                Don't forget to check out the reviews and ratings to make informed decisions!
+            </p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Thank you for joining <span th:text="${appName}">AI Assistant Marketplace</span></p>
+        <p>If you have any questions, feel free to reach out to our support team.</p>
+
+        <div class="social-links">
+            <a href="#" title="Twitter">𝕏</a>
+            <a href="#" title="LinkedIn">in</a>
+            <a href="#" title="GitHub">⌥</a>
+            <a href="#" title="Discord">δ</a>
+        </div>
+
+        <p style="margin-top: 20px; font-size: 12px; color: #999;">
+            © 2024 <span th:text="${appName}">AI Assistant Marketplace</span>. All rights reserved.
+        </p>
+    </div>
+</div>
+</body>
+</html> 

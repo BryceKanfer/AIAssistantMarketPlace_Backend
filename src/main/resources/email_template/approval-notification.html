@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant Review Notification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .message {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .message strong {
+            color: #f39c12;
+        }
+
+        .status-box {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px solid #e9ecef;
+        }
+
+        .status-box h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .detail-value {
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .status-approved {
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .status-rejected {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 16px;
+            margin: 20px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .reason-box {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #fff3cd;
+            border-radius: 8px;
+            border-left: 4px solid #f39c12;
+        }
+
+        .reason-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .reason-box p {
+            color: #856404;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .next-steps {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #e8f4fd;
+            border-radius: 8px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .next-steps h3 {
+            color: #1976d2;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .next-steps ul {
+            color: #424242;
+            font-size: 14px;
+            padding-left: 20px;
+        }
+
+        .next-steps li {
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            background-color: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .footer p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .email-container {
+                margin: 10px;
+                border-radius: 0;
+            }
+
+            .header, .content, .footer {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="email-container">
+    <div class="header">
+        <h1 th:text="${isApproved ? '✅ AI Assistant Approved!' : '📋 AI Assistant Review'}">AI Assistant Review</h1>
+        <p th:text="${isApproved ? 'Your assistant is now live on the marketplace' : 'We have reviewed your AI assistant submission'}">Review notification</p>
+    </div>
+
+    <div class="content">
+        <div class="message">
+            Hello <strong th:text="${creatorName}">Creator</strong>!<br>
+            <span th:text="${isApproved ? 'Great news! Your AI assistant has been approved and is now live on our marketplace.' : 'We have completed the review of your AI assistant submission.'}">Review message</span>
+        </div>
+
+        <div class="status-box">
+            <h3>📋 Review Details</h3>
+
+            <div class="detail-row">
+                <span class="detail-label">AI Assistant:</span>
+                <span class="detail-value" th:text="${assistantName}">Assistant Name</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Review Date:</span>
+                <span class="detail-value" th:text="${#dates.format(#dates.createNow(), 'MMM dd, yyyy')}">Jan 01, 2024</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Status:</span>
+                <span class="detail-value" th:class="${isApproved ? 'status-approved' : 'status-rejected'}"
+                      th:text="${isApproved ? '✅ APPROVED' : '❌ REJECTED'}">Status</span>
+            </div>
+        </div>
+
+        <div th:if="${!isApproved}" class="reason-box">
+            <h3>📝 Review Feedback</h3>
+            <p th:text="${reason}">Reason for rejection or feedback will be displayed here.</p>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="#" th:href="${dashboardUrl}" class="cta-button">
+                <span th:text="${isApproved ? 'View Live Assistant →' : 'Update Assistant →'}">View Dashboard →</span>
+            </a>
+        </div>
+
+        <div class="next-steps">
+            <h3 th:text="${isApproved ? '🚀 What\'s Next?' : '🔄 How to Proceed'}">Next Steps</h3>
+            <ul th:if="${isApproved}">
+                <li>Your assistant is now visible to all users</li>
+                <li>Monitor your analytics and sales performance</li>
+                <li>Engage with users and respond to reviews</li>
+                <li>Consider creating more assistants to expand your portfolio</li>
+                <li>Set up marketing campaigns to promote your assistant</li>
+            </ul>
+            <ul th:unless="${isApproved}">
+                <li>Review the feedback provided above</li>
+                <li>Make necessary improvements to your assistant</li>
+                <li>Update the description, features, or content as needed</li>
+                <li>Resubmit your assistant for review</li>
+                <li>Contact support if you need clarification</li>
+            </ul>
+        </div>
+
+        <div th:if="${isApproved}" style="margin-top: 30px; padding: 20px; background-color: #d4edda; border-radius: 8px; border-left: 4px solid #28a745;">
+            <h3 style="color: #155724; margin-bottom: 10px;">🎉 Congratulations!</h3>
+            <p style="color: #155724; font-size: 14px;">
+                Your AI assistant is now part of our marketplace! Start promoting it and engaging with users to maximize your success.
+            </p>
+        </div>
+
+        <div th:unless="${isApproved}" style="margin-top: 30px; padding: 20px; background-color: #f8d7da; border-radius: 8px; border-left: 4px solid #dc3545;">
+            <h3 style="color: #721c24; margin-bottom: 10px;">💡 Improvement Tips</h3>
+            <p style="color: #721c24; font-size: 14px;">
+                Don't be discouraged! Many successful assistants go through multiple review cycles. Use this feedback to create an even better version.
+            </p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Thank you for being part of <span th:text="${appName}">AI Assistant Marketplace</span></p>
+        <p>Need help? Contact our support team</p>
+        <p>© 2024 <span th:text="${appName}">AI Assistant Marketplace</span>. All rights reserved.</p>
+    </div>
+</div>
+</body>
+</html>

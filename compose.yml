@@ -1,0 +1,20 @@
+name: AAMP_Database
+services:
+  postgres:
+    image: 'postgres:latest'
+    container_name: AAMP-postgres
+    environment:
+      - 'POSTGRES_DB=ai_assistant_marketplace'
+      - 'POSTGRES_PASSWORD=XfsZ9G8Uv046qjohCYxj'
+      - 'POSTGRES_USER=postgres'
+    ports:
+      - '5432:5432'
+    restart: unless-stopped
+    volumes:
+      - 'postgres:/postgresql/data'
+networks:
+  AAMP_Database:
+    driver: bridge
+volumes:
+  postgres:
+    driver: local
